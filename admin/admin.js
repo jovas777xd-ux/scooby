@@ -23,7 +23,7 @@ let cargaImagenesOriginales = null;
 function cargarImagenesOriginales() {
   if (cargaImagenesOriginales) return cargaImagenesOriginales;
   cargaImagenesOriginales = (async () => {
-    const respuesta = await fetch("../index.html", { cache: "force-cache" });
+    const respuesta = await fetch("https://raw.githubusercontent.com/jovas777xd-ux/scooby/d130acc21b01f5e0e06e8b3f520b0a9d1fd8f266/index.html", { cache: "force-cache" });
     if (!respuesta.ok) throw new Error("No se pudo consultar el catálogo original");
     const html = await respuesta.text();
     const prefijo = "const products = [";
@@ -312,8 +312,10 @@ async function cargarProductos() {
     informar("productos", "");
     actualizarCategorias();
     dibujarProductos();
-    // Mostrar las fotos incrustadas de los 225 productos al terminar la carga.
-    cargarImagenesOriginales();
+    // Recuperar la fuente original solo cuando un producto no tiene foto en Supabase.
+    if (inventario.some(p => !p.imagen && String(p.codigo || "").startsWith("SC-ORIG-"))) {
+      cargarImagenesOriginales();
+    }
   } catch (error) {
     informar("productos", "Error al cargar productos: " + error.message);
   }
