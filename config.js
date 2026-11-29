@@ -1,0 +1,1 @@
+window.scoobyDB = supabase.createClient("https://wwamrosmrcjnlsaagdyg.supabase.co","sb_publishable_KGIVJ7X6-6HtagspP0se3Q_vr1l1UOR");
