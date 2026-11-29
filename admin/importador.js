@@ -27,7 +27,7 @@ function blobDesdeBase64(dataUrl) {
 
 async function leerCatalogoOriginal() {
   // Única fuente: HTML publicado, que incluye 219 fotos JPEG base64.
-  const respuesta=await fetch("../index.html",{cache:"no-store"});
+  const respuesta=await fetch("https://raw.githubusercontent.com/jovas777xd-ux/scooby/d130acc21b01f5e0e06e8b3f520b0a9d1fd8f266/index.html",{cache:"no-store"});
   if(!respuesta.ok)throw Error("No se pudo leer el catálogo original: HTTP "+respuesta.status);
   const html=await respuesta.text();
   const inicio=html.indexOf("const products = [");
