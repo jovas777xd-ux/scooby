@@ -26,15 +26,15 @@ function cargarImagenesOriginales() {
     const respuesta = await fetch("../index.html", { cache: "force-cache" });
     if (!respuesta.ok) throw new Error("No se pudo consultar el catálogo original");
     const html = await respuesta.text();
-    const prefijo = "const products=";
+    const prefijo = "const products = [";
     const inicio = html.indexOf(prefijo);
     const fin = html.indexOf("];", inicio);
     if (inicio < 0 || fin < 0) throw new Error("No se encontró el inventario original");
-    // fin apunta a "];": el JSON termina en "]", sin incluir el punto y coma.
-    const productosOriginales = JSON.parse(html.slice(inicio + prefijo.length, fin + 1));
+    // El prefijo incluye el corchete inicial de la lista.
+    const productosOriginales = JSON.parse("[" + html.slice(inicio + prefijo.length, fin + 1));
     imagenesOriginales = new Map(productosOriginales
       .filter(p => p.id && p.image)
-      .map(p => [p.id, p.image]));
+      .map(p => ["SC-ORIG-" + p.id, p.image]));
     dibujarProductos();
   })().catch(error => {
     console.warn("SCOOBY: no fue posible mostrar las fotografías originales", error);
